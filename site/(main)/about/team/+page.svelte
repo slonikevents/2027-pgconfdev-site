@@ -190,19 +190,20 @@
 
 <section id="volunteers" class="main)">
   <hgroup>
-    <h1>Volunteers</h1>
+    <p>Volunteers</p>
+    <h2>The 2027 volunteer crew.</h2>
   </hgroup>
 
   <p class="lede text">
-    The organizing committee couldn't run the conference without the help of our
-    dedicated volunteers. Every small task helps make the event possible.
+    The organizing committee couldn't run the conference without these
+    volunteers. They pick up the small tasks that make the event possible.
   </p>
 
-  <dl class="grid/2@30- grid/3@48- dedent" style:gap="var(--margin)">
-    <dt class="p">Cary Huang</dt>
-    <dt class="p">Shayon Sanyal</dt>
-    <dt class="p">Grant Zhou</dt>
-  </dl>
+  <ul class="grid/2@30- grid/3@48- dedent" style:gap="var(--margin)">
+    <li>Cary Huang</li>
+    <li>Shayon Sanyal</li>
+    <li>Grant Zhou</li>
+  </ul>
 </section>
 
 <section id="contact" class="main)">
