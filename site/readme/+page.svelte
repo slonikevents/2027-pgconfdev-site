@@ -92,9 +92,9 @@
     </p>
 
     <p>
-      The parentheses keep <T>(main)</T> out of the URL, so a page at <T
-        >site/(main)/info/</T
-      > is served at <T>/info</T>.
+      The parentheses keep <T>(main)</T> out of the URL, so a page at <T>
+        site/(main)/info/
+      </T> is served at <T>/info</T>.
     </p>
   </div>
 

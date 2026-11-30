@@ -207,8 +207,9 @@
       for lawful permanent residents
       <Link
         href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html#american-traveller"
-        >depend on how they arrive</Link
-      >.
+      >
+        depend on how they arrive
+      </Link>.
     </dd>
 
     <dt class="h6">
@@ -338,15 +339,15 @@
         </li>
         <li class="iconic">
           <Phone />
-          <a style:letter-spacing="-5%" href="tel:+15148712138"
-            >+1 514-871-2138</a
-          > (Intl)
+          <a style:letter-spacing="-5%" href="tel:+15148712138">
+            +1 514-871-2138
+          </a> (Intl)
         </li>
         <li class="iconic">
           <Phone />
-          <a style:letter-spacing="-5%" href="tel:+18668616112"
-            >+1 866-861-6112</a
-          > (US or Canada)
+          <a style:letter-spacing="-5%" href="tel:+18668616112">
+            +1 866-861-6112
+          </a> (US or Canada)
         </li>
       </ul>
 
@@ -393,8 +394,9 @@
       <p>
         Book <a
           href="https://be.synxis.com/?adult=1&arrive=2027-05-10&chain=17448&child=0&currency=CAD&depart=2027-05-11&group=POST0527&hotel=80196&level=hotel&locale=en-US&productcurrency=CAD&rooms=1"
-          >Online</a
-        > by April 8 2027
+        >
+          Online
+        </a> by April 8 2027
       </p>
       <p></p>
 
@@ -428,8 +430,9 @@
       <p>
         Book <a
           href="https://hotelbonaventure.ihotelier.com/book/dates-of-stay?groupID=5481890"
-          >Online</a
-        > The below rates apply until the hotel reaches a specified capacity. Book
+        >
+          Online
+        </a> The below rates apply until the hotel reaches a specified capacity. Book
         early.
       </p>
       <p></p>

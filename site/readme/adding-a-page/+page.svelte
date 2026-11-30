@@ -36,9 +36,9 @@
       <Link class="li-number" href="#use-the-margin">Use the margin</Link>
     </li>
     <li>
-      <Link class="li-number" href="#write-the-sections"
-        >Write the sections</Link
-      >
+      <Link class="li-number" href="#write-the-sections">
+        Write the sections
+      </Link>
     </li>
     <li><Link class="li-number" href="#add-a-table">Add a table</Link></li>
     <li><Link class="li-number" href="#add-a-callout">Add a callout</Link></li>
@@ -210,8 +210,10 @@
 
   <p>
     <T>(main)</T> is a
-    <Link href={resolve("/readme/page-layout#full-width")}>placement class</Link
-    >: it spans the header across the full width of the page, margins included.
+    <Link href={resolve("/readme/page-layout#full-width")}>
+      placement class
+    </Link>: it spans the header across the full width of the page, margins
+    included.
   </p>
 
   <p>Within the header, add the page's heading and lede paragraph:</p>
@@ -423,9 +425,9 @@
   />
 
   <p>
-    Two <Link href={resolve("/readme/page-layout#placing-a-block")}
-      >placements</Link
-    >
+    Two <Link href={resolve("/readme/page-layout#placing-a-block")}>
+      placements
+    </Link>
     this time. <T>)</T> puts the box in the right margin, and <T>main</T> drops it
     into the main column when the window is too narrow for a margin, so it's on the
     page at every width.
@@ -604,9 +606,9 @@
   </dl>
 
   <p>
-    See <Link href={resolve("/readme/appearance#tables")}
-      >Appearance › Tables</Link
-    >
+    See <Link href={resolve("/readme/appearance#tables")}>
+      Appearance › Tables
+    </Link>
     for more information.
   </p>
 </section>
@@ -676,9 +678,9 @@
 
     <dt><T>.h6</T></dt>
     <dd>
-      <Link href={resolve("/readme/text#headings")}
-        >Gives the heading the size</Link
-      >
+      <Link href={resolve("/readme/text#headings")}>
+        Gives the heading the size
+      </Link>
       of an <T>&lt;h6&gt;</T> without changing what it is. Pick the heading level
       the document outline calls for, then size it with <T>.h1</T> through
       <T>.h6</T> if you need to.
@@ -686,9 +688,9 @@
   </dl>
 
   <p>
-    See <Link href={resolve("/readme/appearance#areas")}
-      >Appearance › Areas</Link
-    >
+    See <Link href={resolve("/readme/appearance#areas")}>
+      Appearance › Areas
+    </Link>
     for more information.
   </p>
 </section>

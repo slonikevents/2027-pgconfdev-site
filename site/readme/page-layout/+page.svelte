@@ -149,9 +149,9 @@
   <figure class="margin-gap">
     <p class="h2" style:text-align="center">
       <code>
-        &lt;div class="<span class="insert">(</span><span class="action"
-          >main</span
-        > <span class="notice">)</span>"&gt;
+        &lt;div class="<span class="insert">(</span><span class="action">
+          main
+        </span> <span class="notice">)</span>"&gt;
       </code>
     </p>
 

@@ -147,8 +147,8 @@
     <Link
       href="https://www.pgevents.ca/media/local/pdf/slonik-events-bylaws-2023.pdf"
     >
-      Slonik Events bylaws</Link
-    >.
+      Slonik Events bylaws
+    </Link>.
   </p>
 
   <p>

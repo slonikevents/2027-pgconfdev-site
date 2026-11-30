@@ -190,8 +190,9 @@
         — Alberto Piai,
         <Link
           href="https://www.postgresql.org/message-id/DITN90YX3328.2A0I3LCV164BA@gmail.com"
-          >New PostgreSQL contributor</Link
-        >, PGConf.dev 2026
+        >
+          New PostgreSQL contributor
+        </Link>, PGConf.dev 2026
       </cite>
     </figcaption>
   </figure>

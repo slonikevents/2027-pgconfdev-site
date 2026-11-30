@@ -296,9 +296,9 @@
           The Sponsor is entitled to five (5) free voucher to the conference
         </li>
         <li>
-          <strong
-            >‍Logo featured in conference banner in foyer and common areas.</strong
-          >
+          <strong>
+            Logo featured in conference banner in foyer and common areas.
+          </strong>
           The Sponsor is entitled to have their logo appear (alongside those of other
           sponsors) on The Event banners in the common areas of the conferences.
         </li>
@@ -334,9 +334,9 @@
           section of the pgconf.dev website.
         </li>
         <li>
-          <strong
-            >‍Logo featured in conference banner in foyer and common areas.</strong
-          >
+          <strong>
+            Logo featured in conference banner in foyer and common areas.
+          </strong>
           The Sponsor is entitled to have their logo appear (alongside those of other
           sponsors) on The Event banners in the common areas of the conferences.
         </li>
@@ -392,9 +392,9 @@
           section of the pgconf.dev website.
         </li>
         <li>
-          <strong
-            >‍Logo featured in conference banner in foyer and common areas.</strong
-          >
+          <strong>
+            Logo featured in conference banner in foyer and common areas.
+          </strong>
           The Sponsor is entitled to have their logo appear (alongside those of other
           sponsors) on The Event banners in the common areas of the conferences.
         </li>
