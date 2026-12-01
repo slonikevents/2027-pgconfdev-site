@@ -175,6 +175,14 @@
     </div>
 
     <div>
+      <dt class="h5">Community Discussion Session Committee</dt>
+      <dd>Greg Burd - AWS</dd>
+      <dd>Floor Drees - EDB</dd>
+      <dd>Robert Haas - Databricks</dd>
+      <dd>Corey Huinker - Apple</dd>
+      <dd>Tomas Vondra - Microsoft</dd>
+    </div>
+    <div>
       <dt class="h5">Other content committee</dt>
       <dd>Gwen Shapira · Nile</dd>
       <dd>Andrey Borodin · Yandex Cloud</dd>
