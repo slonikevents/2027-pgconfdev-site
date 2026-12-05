@@ -1,29 +1,43 @@
 <script lang="ts">
-  import type { PoseLandmarker } from "@mediapipe/tasks-vision";
+  import { DrawingUtils, PoseLandmarker } from "@mediapipe/tasks-vision";
   import wasmLoaderPath from "@mediapipe/tasks-vision/vision_wasm_internal.js?url";
   import wasmBinaryPath from "@mediapipe/tasks-vision/vision_wasm_internal.wasm?url";
-  import type { Attachment } from "svelte/attachments";
+  import Camera from "./Camera.svelte";
 
   const modelAssetPath =
     "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
 
-  // The left shoulder, right shoulder, left hip, and right hip in the pose
-  // landmark model.
-  const keypoints = [11, 12, 23, 24];
-
   // The minimum confidence for detecting a pose and for counting a pixel as
-  // part of the segmentation mask.
+  // part of the person in the segmentation mask.
   const threshold = 0.5;
-
-  // The minimum confidence for a pixel of the segmentation mask to connect its
-  // neighbors to the torso.
-  const connectivity = 0.8;
 
   // The heights of the chest and the waist as fractions of the way down from
   // the shoulders to the hips, from Drillis and Contini's body segment
   // proportions (shoulder 0.818, chest 0.720, waist 0.630, and hip 0.530 of
   // standing height).
   const levels = [0.34, 0.65];
+
+  // The distance from the shoulders to the hips as a fraction of standing
+  // height, from the same proportions (0.818 - 0.530).
+  const proportion = 0.288;
+
+  // The assumed ratio of the depth of the torso to its breadth at the chest
+  // and at the waist.
+  const depth = 0.75;
+
+  // The weight of each frame's measurements in the running average.
+  const smoothing = 0.1;
+
+  // The user's standing height in centimeters.
+  let stature = $state(170);
+
+  // The circumferences of the chest and of the waist in centimeters, or
+  // undefined before the first measurement.
+  let girth = $state<number[]>();
+
+  // The left shoulder, right shoulder, left hip, and right hip in the pose
+  // landmark model.
+  const keypoints = [11, 12, 23, 24];
 
   // The edges of the torso quadrilateral formed by the keypoints.
   const edges = [
@@ -33,17 +47,17 @@
     { start: 23, end: 11 },
   ];
 
-  const camera: Attachment<HTMLCanvasElement> = (canvas) => {
-    let landmarker: PoseLandmarker | undefined;
-    let stream: MediaStream | undefined;
-    let frame: number | undefined;
-    let stopped = false;
+  // The pose landmarker, or undefined until it's loaded.
+  let model: PoseLandmarker | undefined;
+
+  $effect(() => {
+    // Aborted on cleanup, releasing the model if it's loaded or as soon as it
+    // is.
+    const controller = new AbortController();
+    const { signal } = controller;
 
     (async () => {
-      const { DrawingUtils, PoseLandmarker } =
-        await import("@mediapipe/tasks-vision");
-
-      const model = await PoseLandmarker.createFromOptions(
+      const landmarker = await PoseLandmarker.createFromOptions(
         { wasmLoaderPath, wasmBinaryPath },
         {
           baseOptions: { modelAssetPath, delegate: "GPU" },
@@ -54,138 +68,113 @@
           minTrackingConfidence: threshold,
         },
       );
-      if (stopped) return model.close();
-      landmarker = model;
-
-      const media = await navigator.mediaDevices.getUserMedia({ video: true });
-      if (stopped) {
-        for (const track of media.getTracks()) track.stop();
-        return;
-      }
-      stream = media;
-
-      const video = document.createElement("video");
-      video.muted = true;
-      video.playsInline = true;
-      video.srcObject = media;
-      await video.play();
-      if (stopped) return;
-
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const context = canvas.getContext("2d")!;
-      const drawing = new DrawingUtils(context);
-      const scratch = new OffscreenCanvas(canvas.width, canvas.height);
-
-      const render = () => {
-        const result = model.detectForVideo(video, performance.now());
-
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        for (const [pose, landmarks] of result.landmarks.entries()) {
-          const mask = result.segmentationMasks![pose];
-
-          // The left and right ends of the chest line, then of the waist line.
-          const girths = levels.flatMap((level) =>
-            [
-              [11, 23],
-              [12, 24],
-            ].map(([shoulder, hip]) => ({
-              ...landmarks[shoulder],
-              x:
-                landmarks[shoulder].x +
-                level * (landmarks[hip].x - landmarks[shoulder].x),
-              y:
-                landmarks[shoulder].y +
-                level * (landmarks[hip].y - landmarks[shoulder].y),
-            })),
-          );
-
-          // The chest line and the waist line, each as coefficients [a, b, c]
-          // such that a * x + b * y + c >= 0 on the side facing the other line.
-          const bounds = [
-            [0, 1, 2],
-            [2, 3, 0],
-          ].map((indices) => {
-            const [p, q, r] = indices.map((index) => ({
-              x: girths[index].x * mask.width,
-              y: girths[index].y * mask.height,
-            }));
-            const [a, b] = [p.y - q.y, q.x - p.x];
-            const sign = Math.sign(a * (r.x - p.x) + b * (r.y - p.y));
-            return [sign * a, sign * b, -sign * (a * p.x + b * p.y)];
-          });
-
-          // Shade each pixel between the chest and waist lines whose
-          // confidence is above the connectivity threshold and that's
-          // connected through such pixels to the center of the region between
-          // the chest line, the waist line, and the shoulder-to-hip lines. The
-          // color runs from blue at the threshold to red at full confidence.
-          const confidence = mask.getAsFloat32Array();
-          const shading = new ImageData(mask.width, mask.height);
-          const reached = new Uint8Array(mask.width * mask.height);
-          const center = {
-            x: Math.round(
-              (mask.width * girths.reduce((s, g) => s + g.x, 0)) / 4,
-            ),
-            y: Math.round(
-              (mask.height * girths.reduce((s, g) => s + g.y, 0)) / 4,
-            ),
-          };
-          const pending =
-            center.x >= 0 &&
-            center.x < mask.width &&
-            center.y >= 0 &&
-            center.y < mask.height
-              ? [center.y * mask.width + center.x]
-              : [];
-          while (pending.length > 0) {
-            const i = pending.pop()!;
-            if (reached[i]) continue;
-            const [x, y] = [i % mask.width, Math.floor(i / mask.width)];
-            if (
-              !(confidence[i] > connectivity) ||
-              !bounds.every(([a, b, c]) => a * x + b * y + c >= 0)
-            )
-              continue;
-            reached[i] = 1;
-
-            const t = (confidence[i] - threshold) / (1 - threshold);
-            shading.data.set([255 * t, 0, 255 * (1 - t), 128], i * 4);
-
-            if (x > 0) pending.push(i - 1);
-            if (x < mask.width - 1) pending.push(i + 1);
-            if (y > 0) pending.push(i - mask.width);
-            if (y < mask.height - 1) pending.push(i + mask.width);
-          }
-          mask.close();
-          scratch.getContext("2d")!.putImageData(shading, 0, 0);
-
-          context.drawImage(scratch, 0, 0);
-
-          drawing.drawConnectors(landmarks, edges);
-          drawing.drawLandmarks(keypoints.map((index) => landmarks[index]));
-
-          drawing.drawConnectors(
-            girths,
-            [
-              { start: 0, end: 1 },
-              { start: 2, end: 3 },
-            ],
-            { color: "yellow" },
-          );
-        }
-
-        frame = requestAnimationFrame(render);
-      };
-      render();
+      if (signal.aborted) return landmarker.close();
+      signal.addEventListener("abort", () => landmarker.close());
+      model = landmarker;
     })();
 
-    return () => {
-      stopped = true;
-      if (frame !== undefined) cancelAnimationFrame(frame);
-      for (const track of stream?.getTracks() ?? []) track.stop();
-      landmarker?.close();
-    };
+    return () => controller.abort();
+  });
+
+  // The drawing context of the canvas over the camera's video.
+  let context = $state.raw() as CanvasRenderingContext2D;
+
+  const drawing = $derived(new DrawingUtils(context));
+
+  // Measures the chest and the waist in the video's current frame into girth,
+  // and draws the torso and the measured spans over it.
+  const draw = (video: HTMLVideoElement) => {
+    if (!model) return;
+    const result = model.detectForVideo(video, performance.now());
+
+    const [landmarks] = result.landmarks;
+    const [mask] = result.segmentationMasks ?? [];
+    if (landmarks && mask) {
+      const confidence = mask.getAsFloat32Array();
+
+      // The keypoints in mask pixels.
+      const [shoulderL, shoulderR, hipL, hipR] = keypoints.map((index) => ({
+        x: landmarks[index].x * mask.width,
+        y: landmarks[index].y * mask.height,
+      }));
+
+      // Centimeters per mask pixel, from the distance between the middle
+      // of the shoulders and the middle of the hips.
+      const scale =
+        (proportion * stature) /
+        Math.hypot(
+          (shoulderL.x + shoulderR.x - hipL.x - hipR.x) / 2,
+          (shoulderL.y + shoulderR.y - hipL.y - hipR.y) / 2,
+        );
+
+      // The ends of the body's silhouette along the chest line and along
+      // the waist line, each found by walking outward from the middle of
+      // the line between the two sides of the torso until the mask no
+      // longer counts the pixel as part of the person.
+      const spans = levels.map((level) => {
+        const l = {
+          x: shoulderL.x + level * (hipL.x - shoulderL.x),
+          y: shoulderL.y + level * (hipL.y - shoulderL.y),
+        };
+        const r = {
+          x: shoulderR.x + level * (hipR.x - shoulderR.x),
+          y: shoulderR.y + level * (hipR.y - shoulderR.y),
+        };
+        const middle = { x: (l.x + r.x) / 2, y: (l.y + r.y) / 2 };
+        const length = Math.hypot(r.x - l.x, r.y - l.y);
+        const direction = {
+          x: (r.x - l.x) / length,
+          y: (r.y - l.y) / length,
+        };
+
+        return [-1, 1].map((sign) => {
+          let steps = 0;
+          for (;;) {
+            const x = Math.round(middle.x + sign * (steps + 1) * direction.x);
+            const y = Math.round(middle.y + sign * (steps + 1) * direction.y);
+            if (x < 0 || x >= mask.width || y < 0 || y >= mask.height) break;
+            if (!(confidence[y * mask.width + x] > threshold)) break;
+            steps++;
+          }
+          return {
+            x: middle.x + sign * steps * direction.x,
+            y: middle.y + sign * steps * direction.y,
+          };
+        });
+      });
+
+      // Each girth as the perimeter of an ellipse whose breadth is the
+      // length of the span and whose depth is in the assumed proportion
+      // to it, by Ramanujan's approximation.
+      const measured = spans.map(([start, end]) => {
+        const a = (scale * Math.hypot(end.x - start.x, end.y - start.y)) / 2;
+        const b = depth * a;
+        return Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b)));
+      });
+      if (measured.every(Number.isFinite))
+        girth = girth
+          ? girth.map((g, i) => g + smoothing * (measured[i] - g))
+          : measured;
+
+      drawing.drawConnectors(landmarks, edges);
+      drawing.drawLandmarks(keypoints.map((index) => landmarks[index]));
+
+      context.save();
+      context.scale(
+        context.canvas.width / mask.width,
+        context.canvas.height / mask.height,
+      );
+      context.strokeStyle = "lime";
+      context.lineWidth = 4;
+      context.beginPath();
+      for (const [start, end] of spans) {
+        context.moveTo(start.x, start.y);
+        context.lineTo(end.x, end.y);
+      }
+      context.stroke();
+      context.restore();
+    }
+    result.close();
   };
 </script>
 
@@ -193,4 +182,16 @@
   <title>T-Shirt Size — PGConf.dev 2027</title>
 </svelte:head>
 
-<canvas {@attach camera}></canvas>
+<label>
+  Height (cm)
+  <input type="number" min="100" max="250" bind:value={stature} />
+</label>
+
+{#if girth}
+  <p>
+    Chest {girth[0].toFixed(0)} cm ({(girth[0] / 2.54).toFixed(0)} in) · Waist
+    {girth[1].toFixed(0)} cm ({(girth[1] / 2.54).toFixed(0)} in)
+  </p>
+{/if}
+
+<Camera bind:context {draw} />
