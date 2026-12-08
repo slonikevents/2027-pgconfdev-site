@@ -171,6 +171,7 @@
       <dd>Ashutosh Bapat</dd>
       <dd>Andrey Borodin · Yandex Cloud</dd>
       <dd>Gwen Shapira · Nile</dd>
+      <dd>Daniele Varrazzo</dd>
       <dd class="deck">More members to be announced</dd>
     </div>
 
