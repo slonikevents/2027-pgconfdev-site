@@ -117,9 +117,10 @@
     committee consisting of
   </p>
   <ul>
-    <li>TBD</li>
-    <li>TBD</li>
-    <li>TBD</li>
+    <li>Andrey Borodin · Yandex Cloud</li>
+    <li>Floor Drees · EDB</li>
+    <li>Melanie Plageman · Microsoft</li>
+    <li>Steve Singer · Nav Technologies</li>
   </ul>
 </section>
 
