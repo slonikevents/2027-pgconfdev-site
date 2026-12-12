@@ -106,8 +106,10 @@
   </hgroup>
   <p>
     Travel sponsorship decisions will be made after the <Link
-      href={resolve("/program")}>call-for-papers</Link
+      href={resolve("/program")}
     >
+      call-for-papers
+    </Link>
     closes. The amount of travel sponsorships available are dependent on the amount
     of money raised through conference sponsorships. Travel sponsorship applicants
     will be informed of decisions as they are made in the February to April time frame.
@@ -137,6 +139,8 @@
 
   <Link
     href="https://docs.google.com/forms/d/e/1FAIpQLSe0PZHVKvj_OcTKquAELl9Idbqy4x7XZrF8w7wlUvb3Akyjyg/viewform?usp=header"
-    class="button circle delete stroke">Apply</Link
+    class="button circle delete stroke"
   >
+    Apply
+  </Link>
 </section>
