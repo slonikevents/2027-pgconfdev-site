@@ -2,6 +2,7 @@ import awsLogo from "./logos/aws.svg";
 import edbLogo from "./logos/edb.svg";
 import microsoftLogo from "./logos/microsoft.svg";
 import pganalyzeLogo from "./logos/pganalyze.svg";
+import planetscaleLogo from "./logos/planetscale.svg";
 
 export type Sponsor = {
   name: string;
@@ -36,6 +37,13 @@ export const SPONSORS: SponsorList = {
         "Amazon Web Services (AWS) is the word's most comprehensive & broadly adopted cloud provider, with 200+ fully featured services spanning over 35 geographic regions. With many solutions built for & around PostgreSQL, we strive to be a leading employer & contributor within the PostgreSQL community.",
       logo: awsLogo,
       url: "https://aws.amazon.com",
+    },
+    {
+      name: "PlanetScale",
+      description:
+        "PlanetScale brings you the fastest databases in the cloud, built for speed and reliability. For workloads that outgrow a single node, Vitess and Neki, our sharded MySQL and Postgres products, add horizontal scaling, online schema changes, no-downtime upgrades, built-in connection pooling, and more.",
+      logo: planetscaleLogo,
+      url: "https://planetscale.com",
     },
   ],
   silver: [
