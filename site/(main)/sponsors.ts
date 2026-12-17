@@ -34,7 +34,7 @@ export const SPONSORS: SponsorList = {
     {
       name: "Amazon Web Services",
       description:
-        "Amazon Web Services (AWS) is the word's most comprehensive & broadly adopted cloud provider, with 200+ fully featured services spanning over 35 geographic regions. With many solutions built for & around PostgreSQL, we strive to be a leading employer & contributor within the PostgreSQL community.",
+        "Amazon Web Services (AWS) is the world's most comprehensive & broadly adopted cloud provider, with 200+ fully featured services spanning over 35 geographic regions. With many solutions built for & around PostgreSQL, we strive to be a leading employer & contributor within the PostgreSQL community.",
       logo: awsLogo,
       url: "https://aws.amazon.com",
     },
