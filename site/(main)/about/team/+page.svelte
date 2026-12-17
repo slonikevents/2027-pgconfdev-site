@@ -1,5 +1,6 @@
 <script>
   import { Building2, MapPin } from "@lucide/svelte";
+  import { resolve } from "$app/paths";
   import { Mastodon } from "$lib/icon";
   import { getContext } from "$lib/layout";
   import Link from "$lib/Link";
@@ -196,6 +197,24 @@
       <dd>Andrey Borodin · Yandex Cloud</dd>
     </div>
   </dl>
+</section>
+
+<section id="code-of-conduct-committee" class="main)">
+  <hgroup>
+    <p>Code of Conduct</p>
+    <h2>The Code of Conduct committee.</h2>
+  </hgroup>
+
+  <p class="lede text">
+    These community members receive and respond to reports under the
+    <Link href={resolve("/about/code-of-conduct")}>code of conduct</Link>.
+  </p>
+
+  <ul class="grid/2@30- grid/3@48- dedent" style:gap="var(--margin)">
+    <li>Pavlo Golub · Cybertec</li>
+    <li>Stacey Haysler · PGX Inc.</li>
+    <li>Masahiko Sawada · AWS</li>
+  </ul>
 </section>
 
 <section id="volunteers" class="main)">
