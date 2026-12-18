@@ -159,3 +159,7 @@
   --fg-mute: color-mix(in oklch, var(--delete-fg) 65%, white);
   --fg-tint: color-mix(in oklch, var(--delete-fg) 40%, white);
 }
+
+.strike {
+  text-decoration: line-through;
+}
