@@ -98,7 +98,7 @@
       <dd>CAD $350</dd>
     </div>
 
-    <div class="p">
+    <div class="p strike">
       <dt class="over">Student</dt>
       <dd>CAD $75</dd>
     </div>
@@ -157,11 +157,11 @@
 
     <li class="note border">
       <hgroup class="h5">
-        <h3>Student</h3>
-        <p class="mono action">CAD $75</p>
+        <h3>Student (Sold out)</h3>
+        <p class="mono action strike">CAD $75</p>
       </hgroup>
 
-      <p>
+      <p class="strike">
         For students, with proof of enrollment required. The number of student
         registrations is limited, so register early.
       </p>
@@ -211,7 +211,7 @@
           <td class="mono">$350</td>
           <td class="mono">$402.41</td>
         </tr>
-        <tr>
+        <tr class="strike">
           <td>Student</td>
           <td class="mono">$75</td>
           <td class="mono">$86.23</td>
