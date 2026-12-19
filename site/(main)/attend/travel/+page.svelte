@@ -393,7 +393,7 @@
       </hgroup>
       <p>
         Book <a
-          href="https://be.synxis.com/?adult=1&arrive=2027-05-10&chain=17448&child=0&currency=CAD&depart=2027-05-11&group=POST0527&hotel=80196&level=hotel&locale=en-US&productcurrency=CAD&rooms=1"
+          href="https://be.synxis.com/?Hotel=80196&Chain=17448&locale=en-US&group=POST0527"
         >
           Online
         </a> by April 8 2027
