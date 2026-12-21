@@ -1,4 +1,5 @@
 import awsLogo from "./logos/aws.svg";
+import databricksLogo from "./logos/databricks.svg";
 import edbLogo from "./logos/edb.svg";
 import microsoftLogo from "./logos/microsoft.svg";
 import pganalyzeLogo from "./logos/pganalyze.svg";
@@ -44,6 +45,13 @@ export const SPONSORS: SponsorList = {
         "PlanetScale brings you the fastest databases in the cloud, built for speed and reliability. For workloads that outgrow a single node, Vitess and Neki, our sharded MySQL and Postgres products, add horizontal scaling, online schema changes, no-downtime upgrades, built-in connection pooling, and more.",
       logo: planetscaleLogo,
       url: "https://planetscale.com",
+    },
+    {
+      name: "Databricks",
+      description:
+        "Databricks is the Data and AI company. More than 20,000 organizations worldwide rely on the Databricks Platform to build and scale data and AI apps, analytics and agents. Databricks offers a unified platform that includes Genie, Lakebase, Agent Bricks, Lakeflow, Lakehouse, and Unity Catalog.",
+      logo: databricksLogo,
+      url: " https://www.databricks.com",
     },
   ],
   silver: [
